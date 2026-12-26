@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: bosba0-render-host
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python app.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.4"
