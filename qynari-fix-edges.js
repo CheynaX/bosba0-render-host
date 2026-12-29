@@ -10,7 +10,11 @@
 
   const STORY_ID = '3a47dd1a-ebae-4783-a488-a15defa081c4';
   const SUPABASE = 'https://xvhfxcilhvxbjtxtubgo.supabase.co';
-  const log = (...a) => console.log('[fix-edges]', ...a);
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;inset:auto 8px 8px 8px;z-index:999999;background:#111;color:#0f0;font:12px monospace;padding:10px;border-radius:8px;max-height:45vh;overflow:auto;white-space:pre-wrap';
+  box.textContent = '[fix-edges] mulai...\n';
+  document.body.appendChild(box);
+  const log = (...a) => { console.log('[fix-edges]', ...a); box.textContent += a.join(' ') + '\n'; box.scrollTop = box.scrollHeight; };
   const stop = (msg) => { throw new Error(msg); };
 
   // --- 0. Pastikan kita di tab editor cerita yang benar ---
@@ -334,4 +338,4 @@
   const after = countEdges(n2, i2, c2);
   log(`SELESAI. Edge sebelum ${before} -> sesudah ${after} (naik ${after - before}, rencana ${plan.length}).`);
   log('Sekarang RELOAD halaman editor (F5) dan periksa kanvas segment A23-A31.');
-})().catch((e) => console.error('[fix-edges] BERHENTI:', e.message));
+})().catch((e) => { console.error('[fix-edges] BERHENTI:', e.message); const b = document.querySelector('div[style*="z-index: 999999"]'); if (b) b.textContent += '[fix-edges] BERHENTI: ' + e.message + '\n'; alert('[fix-edges] BERHENTI: ' + e.message); });
